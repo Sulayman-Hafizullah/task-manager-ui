@@ -1,0 +1,38 @@
+.task-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.task-text {
+    flex: 1;
+}
+
+.task-title {
+    font-weight: 500;
+}
+
+.task-title.done {
+    text-decoration: line-through;
+    color: #6b7280;
+}
+
+.task-description {
+    font-size: 0.9rem;
+    color: #4b5563;
+    margin-top: 2px;
+}
+
+.task-date {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+}
