@@ -9,7 +9,7 @@ const useTasks = () => {
     const [isLoading, setIsLoading] = useState(false);
 
     useEffect(()=> {
-        const controller = new AbortController();
+        // const controller = new AbortController();
         //get-> await -> promise
         setIsLoading(true);
         const {request, cancel} = taskApi.getAllTasks();

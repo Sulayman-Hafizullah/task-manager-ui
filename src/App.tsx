@@ -1,53 +1,39 @@
 import "./components/TaskList.css"
 import './App.css'
 import useTasks from "./hooks/useTasks.ts";
+import TaskList from "./components/TaskList.tsx";
+import TaskApi from "./api/taskApi.ts";
 
 function App() {
 
  const {tasks, isLoading, error, setTasks, setError} = useTasks();
 
- const toggleTask = (id: number) => {
-     console.log(id);
- }
+    const toggleTask = (id: number) => {
+        const taskToUpdate = tasks.find(t => t.id === id);
+        if (taskToUpdate) {
+            const updatedTask = {...taskToUpdate, completed: !taskToUpdate.completed};
+            const original = [...tasks];
 
- console.log(tasks);
+            setTasks(tasks.map(t => t.id === id ? updatedTask : t));
+
+            TaskApi.updateTask(updatedTask, id)
+                .catch(error => {
+                    setError(error.message);
+                    setTasks(original);
+                });
+        }
+    }
+
 
 
   return (
     <>
+        {/*add edit, add and delete buttons*/}
+        {/*create modals for add and edit*/}
+
         {error && <div>{error}</div>}
         {isLoading && <div className="spinner-border"></div>}
-
-        {tasks.map(task=> (
-            <div key={task.id} className="task-row">
-                <input
-                    type="checkbox"
-                    checked={task.completed}
-                    onChange={() => toggleTask(task.id)}
-                />
-
-                <div className="task-text">
-                    <div className="task-title ${task.completed ? 'completed' : ''}">
-                        {task.title}
-                    </div>
-
-                    {task.description && (
-                        <div className="task-description">
-                            {task.description}
-                        </div>
-                    )}
-
-                    {task.dueDate && (
-                        <div className ="task-date">
-                            Due: {new Date(task.dueDate).toLocaleDateString()}
-                        </div>
-                    )}
-            </div>
-            </div>
-        ))}
-        {/*<ul className={"list-group"}>*/}
-        {/*    {tasks.map(task => <li className = {"list-group-item d-flex justify-content-between"} key={task.id}>{task.title}{task.description}</li>)}*/}
-        {/*</ul>*/}
+        <TaskList tasks={tasks} toggleTask={toggleTask}/>
     </>
   )
 }
